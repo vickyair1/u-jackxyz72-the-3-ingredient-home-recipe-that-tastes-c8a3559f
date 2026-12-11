@@ -1,24 +1,23 @@
-"""The 3-Ingredient Home Recipe That Tastes Expensive — entry program.
-
-Writes one recipe line (158 characters) to /output/entry.txt: shell-on
-shrimp seared in foaming butter with sliced garlic added for the last
-30 seconds. Three ingredients, exact amounts, exact timings.
-"""
-
+#!/usr/bin/env python3
 import os
+import sys
 
-LINE = (
-    "500g shell-on shrimp, 50g butter, 3 garlic cloves: dry them, "
-    "sear 90s/side in foaming butter, sliced garlic last 30s \u2014 "
-    "snap, shells to suck, $35 bistro plate."
-)
+LINE = "500g shell-on shrimp, 50g butter, 3 garlic cloves: dry them, sear 90s/side in foaming butter, sliced garlic last 30s — snap, shells to suck, $35 bistro plate."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def main():
+    target_dir = "/output"
+    target_path = os.path.join(target_dir, "entry.txt")
+    try:
+        os.makedirs(target_dir, exist_ok=True)
+        with open(target_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(LINE + "\n")
+    except OSError:
+        fallback_path = os.path.join(os.getcwd(), "entry.txt")
+        with open(fallback_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(LINE + "\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
